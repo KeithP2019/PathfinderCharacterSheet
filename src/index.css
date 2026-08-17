@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cinzel", serif;
+  --font-sans: "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink: #1a2332;
+  --color-ink-muted: #4a5568;
+  --color-parchment: #e8dfc8;
+  --color-parchment-deep: #d4c7a8;
+  --color-parchment-light: #f3ecda;
+  --color-forest: #1e3d32;
+  --color-forest-mid: #2a5444;
+  --color-forest-light: #3d6b57;
+  --color-blood: #8b2e2e;
+  --color-blood-light: #a63d3d;
+  --color-gold: #b8860b;
+  --color-gold-bright: #d4a017;
+  --color-panel: #f7f1e3;
+  --color-rule: #c4b89a;
+  --color-rule-dark: #8a7d62;
+}
+
+@layer base {
+  html {
+    @apply antialiased;
+  }
+
+  body {
+    @apply min-h-screen font-sans text-ink;
+    background:
+      radial-gradient(ellipse at 20% 0%, rgba(61, 107, 87, 0.12), transparent 50%),
+      radial-gradient(ellipse at 80% 100%, rgba(139, 46, 46, 0.08), transparent 45%),
+      linear-gradient(165deg, #c9b896 0%, #b8a67e 40%, #a8956d 100%);
+    background-attachment: fixed;
+  }
+
+  #root {
+    @apply min-h-screen;
+  }
+
+  input,
+  select,
+  textarea {
+    @apply outline-none;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .sheet-panel {
+    @apply rounded-sm border border-rule bg-panel/95 shadow-sm;
+  }
+
+  .sheet-label {
+    @apply font-display text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-ink-muted;
+  }
+
+  .stat-box {
+    @apply flex flex-col items-center justify-center rounded-sm border border-rule-dark/40 bg-parchment-light px-2 py-2;
+  }
+
+  .skill-details {
+    @apply space-y-3 text-sm leading-relaxed text-ink;
+  }
+
+  .skill-details h2,
+  .skill-details h3,
+  .skill-details h4,
+  .skill-details h5 {
+    @apply mt-5 mb-1 font-display font-bold text-forest;
+  }
+
+  .skill-details h2 {
+    @apply text-lg;
+  }
+
+  .skill-details h3 {
+    @apply text-base;
+  }
+
+  .skill-details h4,
+  .skill-details h5 {
+    @apply text-sm;
+  }
+
+  .skill-details ul {
+    @apply list-disc space-y-1 pl-5;
+  }
+
+  .skill-details ol {
+    @apply list-decimal space-y-1 pl-5;
+  }
+
+  .skill-details table {
+    @apply my-3 w-full border-collapse text-xs;
+  }
+
+  .skill-details caption {
+    @apply mb-1 text-left font-display text-xs font-bold text-forest;
+  }
+
+  .skill-details th,
+  .skill-details td {
+    @apply border border-rule px-2 py-1.5 text-left align-top;
+  }
+
+  .skill-details th {
+    @apply bg-parchment font-semibold;
+  }
+
+  .skill-details blockquote {
+    @apply border-l-2 border-rule-dark pl-3 text-ink-muted;
+  }
+}
